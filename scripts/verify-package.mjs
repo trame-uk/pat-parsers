@@ -17,14 +17,21 @@ function walkFiles(dir) {
   return out;
 }
 
+const childNpmEnv = { ...process.env };
+delete childNpmEnv.npm_config_json;
+delete childNpmEnv.npm_config_dry_run;
+delete childNpmEnv.NPM_CONFIG_JSON;
+delete childNpmEnv.NPM_CONFIG_DRY_RUN;
+
 try {
   console.log('1. Packing @patworks/parsers tarball...');
-  const packOut = execFileSync('npm', ['pack', '--pack-destination', tmpDir], {
+  execFileSync('npm', ['pack', '--pack-destination', tmpDir], {
     cwd: pkgDir,
     encoding: 'utf8',
-  }).trim();
-  const tgzName = packOut.split(/\r?\n/).pop();
-  if (!tgzName) throw new Error('npm pack produced no tarball filename');
+    env: childNpmEnv,
+  });
+  const tgzName = fs.readdirSync(tmpDir).find((f) => f.endsWith('.tgz'));
+  if (!tgzName) throw new Error('npm pack produced no .tgz tarball');
   const tgzPath = path.join(tmpDir, tgzName);
 
   console.log(`2. Extracting and inspecting tarball contents (${tgzName})...`);
@@ -86,6 +93,7 @@ try {
   execFileSync('npm', ['install', '--no-audit', '--no-fund', tgzPath], {
     cwd: consumerDir,
     stdio: 'inherit',
+    env: childNpmEnv,
   });
 
   console.log('4. Running isolated ESM + CLI + side-effect runtime smoke test...');
