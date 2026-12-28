@@ -1,0 +1,37 @@
+@patworks/parsers — Clean-Room Implementation, Provenance & Trademark Notice
+
+1. Clean-Room Implementation & Interoperability References
+This package is an independent, clean-room TypeScript implementation written from
+scratch by Trame Software Ltd for electrical safety data interoperability. No third-party
+PAT parser source code is copied or vendored into this package.
+
+Wire-format layouts and field conventions were studied against publicly available
+interoperability documentation and community sample archives:
+
+- Paul Sladen (`github.com/sladen/pat`, Public Domain) — Seaward `.gar` container
+  framing, Marsaglia Xorshift128 stream perturbation, and Qt `qCompress` header
+  format notes.
+- David Wood (`github.com/dtwood/seaward-super-string-parser`, ISC License) —
+  Seaward Apollo 400 Super String (`.sss`) binary record and field documentation.
+- `github.com/sheridans/librepat` (`docs/formats/`, BSD-3-Clause License) —
+  Format notes for Seaward legacy big-endian `.sss` (PrimeTest / Europa / Supernova),
+  Seaward PrimeTest 300/350 ASCII, Fluke 6500 (`.flk`), and Kewtech KT74/KT77 ASCII
+  exports.
+- External hardware sample exports consulted during development (not bundled inside
+  this npm package):
+  - `github.com/XBigRiceH/SeawardSuperStringParser` — Apollo 500 Plus `TestResults.sss`
+    (84 KB, 130 records), used to verify `0x55` framing, exact per-record checksum
+    boundaries, `uint16 LE` `test_config` lengths, `0xFC` prompt steps, and `0xFD`
+    unit-bearing fields.
+  - `github.com/rphi/flukeparse` — Fluke 6500 / 6500-2 `.FLK` exports, used to verify
+    12-character continued text fields, `LIMIT` attachment, `SKIPPED` lines, and
+    `PROBE PELV` records.
+
+2. Runtime Dependencies
+- `fflate` (MIT License) — RFC 1950/1951 streaming DEFLATE/zlib decompression.
+
+3. No Vendor Affiliation / Trademarks
+Seaward, Apollo, PrimeTest, Europa, Supernova, PATGuard, Fluke, Robin, Kewtech,
+Megger, and Metrel are trademarks or registered trademarks of their respective
+owners. Trame Software Ltd and PatWorks are independent and are not affiliated with,
+endorsed by, or sponsored by any test-equipment manufacturer.

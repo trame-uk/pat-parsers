@@ -1,0 +1,78 @@
+{
+  "name": "@patworks/parsers",
+  "version": "0.1.0",
+  "description": "TypeScript parsers for UK PAT testing meters (Seaward, Fluke, Kewtech, Megger CSV).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/bin.js"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    }
+  },
+  "bin": {
+    "pat-parsers": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "pat",
+    "pat-testing",
+    "eet",
+    "seaward",
+    "apollo",
+    "gar",
+    "sss",
+    "fluke",
+    "flk",
+    "kewtech",
+    "megger",
+    "electrical-safety",
+    "iet"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trame-uk/pat-parsers.git"
+  },
+  "homepage": "https://github.com/trame-uk/pat-parsers#readme",
+  "bugs": {
+    "url": "https://github.com/trame-uk/pat-parsers/issues"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:package": "node ./scripts/verify-package.mjs",
+    "prepublishOnly": "npm run build && npm run typecheck && npm run test && npm run verify:package"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
