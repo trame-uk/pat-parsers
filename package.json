@@ -27,7 +27,7 @@
     }
   },
   "bin": {
-    "pat-parsers": "./dist/bin.js"
+    "pat-parsers": "dist/bin.js"
   },
   "files": [
     "dist",
@@ -52,7 +52,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/trame-uk/pat-parsers.git"
+    "url": "git+https://github.com/trame-uk/pat-parsers.git"
   },
   "homepage": "https://github.com/trame-uk/pat-parsers#readme",
   "bugs": {
